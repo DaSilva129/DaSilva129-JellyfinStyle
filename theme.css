@@ -1,0 +1,262 @@
+/* =========================================================
+   DaSilva129 Style : thème bleu néon
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+:root {
+  --dsv-bg: #03060d;
+  --dsv-surface: rgba(10, 18, 36, 0.72);
+  --dsv-surface-strong: #0b1426;
+  --dsv-border: rgba(56, 189, 248, 0.18);
+  --dsv-blue: #2563eb;
+  --dsv-cyan: #22d3ee;
+  --dsv-indigo: #6366f1;
+  --dsv-text: #e8f1ff;
+  --dsv-muted: #7d8fb3;
+  --dsv-grad: linear-gradient(120deg, #2563eb 0%, #22d3ee 50%, #6366f1 100%);
+  --dsv-glow: 0 0 30px rgba(34, 211, 238, 0.35);
+  --dsv-radius: 18px;
+  --dsv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  background: var(--dsv-bg) !important;
+  color: var(--dsv-text) !important;
+}
+
+/* Fond aurore animé */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 20%, rgba(37, 99, 235, 0.35), transparent 70%),
+    radial-gradient(35% 30% at 80% 30%, rgba(34, 211, 238, 0.2), transparent 70%),
+    radial-gradient(45% 40% at 60% 90%, rgba(99, 102, 241, 0.3), transparent 70%);
+  filter: blur(60px);
+  animation: dsvAurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes dsvAurora {
+  0%   { transform: translate3d(-3%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+
+/* Apparition douce des pages */
+.view, .pageContainer {
+  animation: dsvFade 0.6s var(--dsv-ease) both;
+}
+
+@keyframes dsvFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- En-tête ---------- */
+.skinHeader, .MuiAppBar-root {
+  background: rgba(3, 6, 13, 0.6) !important;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: none !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+  position: relative;
+}
+
+/* Liseré lumineux signature sous l'en-tête */
+.skinHeader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--dsv-grad);
+  opacity: 0.7;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+/* ---------- Menu latéral ---------- */
+.mainDrawer, .MuiDrawer-paper {
+  background: var(--dsv-surface) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--dsv-border) !important;
+}
+
+.navMenuOption, .MuiListItemButton-root {
+  border-radius: 12px;
+  margin: 4px 10px;
+  transition: background 0.3s var(--dsv-ease), color 0.3s var(--dsv-ease), transform 0.3s var(--dsv-ease);
+}
+
+.navMenuOption:hover, .MuiListItemButton-root:hover {
+  background: rgba(59, 130, 246, 0.1) !important;
+  transform: translateX(3px);
+}
+
+.navMenuOption-selected, .MuiListItemButton-root.Mui-selected {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(34, 211, 238, 0.04)) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 0 var(--dsv-cyan), 0 0 20px rgba(34, 211, 238, 0.15);
+}
+
+/* ---------- Titres en dégradé ---------- */
+.sectionTitle {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  background: var(--dsv-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+
+/* ---------- Cartes de médias ---------- */
+.cardBox, .MuiCard-root {
+  background: var(--dsv-surface-strong) !important;
+  border: 1px solid var(--dsv-border) !important;
+  border-radius: var(--dsv-radius) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.4s var(--dsv-ease), box-shadow 0.4s var(--dsv-ease), border-color 0.4s var(--dsv-ease) !important;
+}
+
+.cardBox:hover, .card:hover .cardBox {
+  transform: translateY(-8px) scale(1.04);
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--dsv-glow) !important;
+}
+
+.cardImageContainer {
+  border-radius: calc(var(--dsv-radius) - 2px) !important;
+  overflow: hidden;
+}
+
+.cardImageContainer img {
+  transition: transform 0.6s var(--dsv-ease);
+}
+
+.cardBox:hover .cardImageContainer img {
+  transform: scale(1.06);
+}
+
+.cardText {
+  color: var(--dsv-text) !important;
+  font-weight: 600 !important;
+}
+
+.cardText-secondary {
+  color: var(--dsv-muted) !important;
+}
+
+/* Barre de progression des médias */
+.itemProgressBar .progressBarForeground {
+  background: var(--dsv-grad) !important;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+}
+
+/* ---------- Boutons ---------- */
+.raised, .button-submit, .MuiButton-contained {
+  background: var(--dsv-grad) !important;
+  background-size: 200% 200% !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4) !important;
+  transition: background-position 0.6s ease, transform 0.3s var(--dsv-ease), box-shadow 0.3s var(--dsv-ease) !important;
+}
+
+.raised:hover, .button-submit:hover, .MuiButton-contained:hover {
+  background-position: 100% 50% !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(34, 211, 238, 0.5) !important;
+}
+
+.emby-button, .MuiButton-outlined {
+  border-radius: 999px !important;
+  border-color: var(--dsv-border) !important;
+}
+
+.emby-button:not(.raised):hover, .MuiButton-outlined:hover {
+  background: rgba(59, 130, 246, 0.12) !important;
+  border-color: var(--dsv-cyan) !important;
+}
+
+/* ---------- Page de détail ---------- */
+.itemName, .detailPageWrapperContainer h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  font-size: clamp(2rem, 4vw, 3.2rem) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 40px rgba(34, 211, 238, 0.25);
+}
+
+.backdropContainer, .backdropImage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+/* ---------- Lecteur vidéo ---------- */
+.videoOsdBottom {
+  background: linear-gradient(to top, rgba(3, 6, 13, 0.95), transparent) !important;
+}
+
+.osdTitle {
+  font-weight: 700 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.videoOsdBottom .sliderBarFill, .videoOsdBottom .emby-slider-bar-fill {
+  background: var(--dsv-grad) !important;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+}
+
+/* ---------- Champs de saisie ---------- */
+.emby-input, .MuiOutlinedInput-root {
+  background: rgba(10, 18, 36, 0.7) !important;
+  border-radius: 12px !important;
+  color: var(--dsv-text) !important;
+}
+
+.emby-input, .MuiOutlinedInput-notchedOutline {
+  border-color: var(--dsv-border) !important;
+}
+
+.emby-input:focus, .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--dsv-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  outline: none;
+}
+
+/* ---------- Fenêtres et menus ---------- */
+.MuiPaper-root, .dialog, .actionSheet {
+  background: var(--dsv-surface-strong) !important;
+  border: 1px solid var(--dsv-border);
+  border-radius: 20px !important;
+}
+
+/* ---------- Barres de défilement ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1e3a8a, #155e75);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6, #22d3ee);
+}
+
+/* ---------- Sélection et focus ---------- */
+::selection {
+  background: rgba(59, 130, 246, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dsv-cyan) !important;
+  outline-offset: 2px;
+}
